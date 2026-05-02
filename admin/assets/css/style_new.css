@@ -1,0 +1,246 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Open Sans', sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: #f1f2f7;
+}
+
+/* Header - fixed at very top */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 1000;
+}
+
+/* Sidebar - fixed, below header */
+.left-panel {
+  position: fixed;
+  top: 60px; /* Start after header */
+  left: 0;
+  bottom: 0;
+  width: 240px;
+  background: #ffffff;
+  color: #333;
+  z-index: 900;
+  overflow-y: auto;
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  padding-top: 20px; /* Optional: Space before first nav item */
+}
+
+/* Sidebar nav items */
+.left-panel .nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.left-panel .nav li {
+  padding: 0;
+}
+
+.left-panel .nav li a {
+  display: flex; /* FLEX makes all links align nicely */
+  align-items: center;
+  justify-content: flex-start;
+  padding: 14px 20px;
+  color: #333;
+  text-decoration: none;
+  font-size: 16px;
+  white-space: nowrap; /* no wrapping to next line */
+  overflow: hidden; /* if too long, hide */
+  text-overflow: ellipsis; /* add "..." if too long */
+}
+
+.left-panel .nav li a:hover {
+  background: #f0f0f5;
+  box-shadow: inset 2px 0 0 #00aaff, inset -2px 0 5px rgba(0,0,0,0.1);
+  color: #0077cc;
+}
+
+/* Navbar brand/logo */
+.navbar-header {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-brand img {
+  height: 40px; /* set a height! */
+}
+
+.menutoggle {
+  margin-left: 15px;
+  font-size: 24px;
+  color: #333;
+  cursor: pointer;
+}
+
+/* User area */
+.header-menu {
+  display: flex;
+  align-items: center;
+}
+
+.user-area {
+  position: relative;
+}
+
+.user-area a {
+  color: #333;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.user-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: #fff;
+  min-width: 150px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  display: none;
+}
+
+.user-area:hover .user-menu {
+  display: block;
+}
+
+.user-menu a {
+  padding: 10px 15px;
+  display: block;
+  color: #333;
+  text-decoration: none;
+}
+
+.user-menu a:hover {
+  background-color: #f1f1f1;
+}
+
+/* Main content wrapper */
+#right-panel {
+  margin-left: 240px;
+   /* move to right of sidebar */
+  margin-top: 60px;
+  padding-top: 100px; /* Header (60px) + extra spacing */
+  min-height: 100vh;
+  background: #f1f2f7;
+  padding: 20px;
+}
+
+/* Content inside main */
+.main-content {
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+/* Responsive behavior */
+@media (max-width: 768px) {
+  .left-panel {
+    width: 70px;
+  }
+  #right-panel {
+    margin-left: 70px;
+  }
+  .left-panel .nav li a {
+    text-align: center;
+    font-size: 12px;
+    padding: 12px 10px;
+  }
+}
+
+.btn-add-product {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #00aaff;
+  color: white;
+  text-decoration: none; /* No underline normally */
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-add-product:hover {
+  background-color: #0077cc;
+  text-decoration: none; /* <-- Very important! No underline on hover */
+  color: white; /* Just to be sure color stays white */
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 5px;
+  text-decoration: none;
+  margin: 2px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.badge a {
+  color: white;
+  text-decoration: none;
+}
+
+.badge-complete {
+  background-color: #28a745; /* Green */
+}
+
+.badge-pending {
+  background-color: #ffc107; /* Yellow */
+  color: #333;
+}
+
+.badge-pending a {
+  color: #333; /* Pending text darker */
+}
+
+.badge-edit {
+  background-color: #17a2b8; /* Blue */
+}
+
+.badge-delete {
+  background-color: #dc3545; /* Red */
+}
+
+.badge:hover {
+  opacity: 0.8;
+}
+
+
+.box-link a {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #00aaff;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.box-link a:hover {
+  background-color: #0077cc;
+  text-decoration: none;
+  color: white;
+}

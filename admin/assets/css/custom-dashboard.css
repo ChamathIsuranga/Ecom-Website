@@ -1,0 +1,104 @@
+/* Reset margins and paddings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    font-family: 'Inter', sans-serif;
+    background-color: #f5f6fa;
+    height: 100%;
+}
+
+/* Product images */
+.product-img-thumb {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.product-thumb {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 2px;
+}
+
+/* Sidebar styles */
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background-color: #fff !important;
+    color: #333 !important;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+}
+
+.sidebar .nav-link {
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    transition: background 0.3s, color 0.3s;
+    color: #333 !important;
+    font-weight: 500;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #f1f1f1;
+    color: #000 !important;
+}
+
+/* Header styles */
+.admin-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Main content spacing */
+main {
+    padding: 20px !important;
+    max-width: 98%;
+    margin: 0 auto;
+}
+
+/* Table tweaks */
+.table {
+    margin-top: 20px;
+    background-color: #fff;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.table img {
+    border-radius: 5px;
+}
+
+/* Optional responsiveness for large tables */
+.card-body-- {
+    overflow-x: auto;
+}
+
+/* Responsive overrides */
+@media (max-width: 991.98px) {
+    .sidebar {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 250px;
+        background-color: #fff !important;
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar.active {
+        display: block;
+    }
+}
